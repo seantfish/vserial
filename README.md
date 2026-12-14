@@ -1,6 +1,6 @@
 # vserial
 
-[![CI](https://github.com/seantfish/vserial/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/seantfish/vserial/actions/workflows/tests.yml)
+[![CI](https://github.com/seantfish/vserial/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/seantfish/vserial/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/vserial)](https://pypi.org/project/vserial/)
 [![License](https://img.shields.io/pypi/l/vserial)](https://pypi.org/project/vserial/)
 
