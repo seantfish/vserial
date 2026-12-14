@@ -7,7 +7,7 @@ name = "vserial"
 dynamic = ["version"]
 dependencies = [
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 authors = [
   {name = "Sean Fish", email = "seantfish@gmail.com"},
 ]
