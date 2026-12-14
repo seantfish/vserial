@@ -13,6 +13,7 @@ authors = [
 ]
 description = "Virtual serial device library"
 readme = "README.md"
+license = "Apache-2.0"
 
 [project.optional-dependencies]
 
