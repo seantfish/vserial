@@ -1,5 +1,9 @@
 # vserial
 
+[![CI](https://github.com/seantfish/vserial/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/seantfish/vserial/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/vserial)](https://pypi.org/project/vserial/)
+[![License](https://img.shields.io/pypi/l/vserial)](https://pypi.org/project/vserial/)
+
 A library for creating virtual serial devices with Python. Use cases include creating mocks and emulators.
 
 Thank you to [Jaia Robotics](https://www.jaia.tech) for enabling the initial development of this library.
