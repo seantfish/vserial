@@ -16,6 +16,11 @@ readme = "README.md"
 
 [project.optional-dependencies]
 
+[dependency-groups]
+dev = [
+  "pytest",
+]
+
 [tool.hatch.version]
 source = "vcs"
 
@@ -24,3 +29,6 @@ Repository = "https://github.com/seantfish/vserial.git"
 
 [project.scripts]
 
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
