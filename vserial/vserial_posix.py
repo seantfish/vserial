@@ -6,12 +6,20 @@ from pathlib import Path
 from threading import Thread
 import fcntl
 import logging
+import shutil
+import tempfile
 
 class VirtualSerialDevice:
     def __init__(
             self, 
-            port: str ='/tmp/vserial',
+            port: str | None = None,
             callback = None):
+        # Without an explicit port, use a private temp directory per instance
+        # so concurrent instances do not collide.
+        self.__tmpdir = None
+        if port is None:
+            self.__tmpdir = tempfile.mkdtemp(prefix='vserial-')
+            port = os.path.join(self.__tmpdir, 'vserial')
         self.__port = Path(port)
 
         self._logger = logging.getLogger(__name__)
@@ -38,6 +46,9 @@ class VirtualSerialDevice:
         self._running = False
         self._reader.join(timeout=1)
         self._cleanup_vserial()
+        if self.__tmpdir is not None:
+            shutil.rmtree(self.__tmpdir, ignore_errors=True)
+            self.__tmpdir = None
         self._logger.debug(f'[VSD] Detached virtual serial device at {self.__port}')
 
     def send(self, data):
@@ -48,6 +59,7 @@ class VirtualSerialDevice:
         return self.__port
 
     def _create_vserial(self):
+        self._check_port_path()
         self.__master_fd, self.__slave_fd = pty.openpty()
         slave_name = os.ttyname(self.__slave_fd)
         self._cleanup_vserial()
@@ -57,8 +69,13 @@ class VirtualSerialDevice:
         fcntl.fcntl(self.__master_fd, fcntl.F_SETFL, fl | os.O_NONBLOCK)
 
     def _cleanup_vserial(self):
-        if os.path.exists(self.__port):
+        self._check_port_path()
+        if os.path.islink(self.__port):
             os.remove(self.__port)
+    def _check_port_path(self):
+        if os.path.lexists(self.__port) and not os.path.islink(self.__port):
+            raise FileExistsError(
+                f'{self.__port} exists and is not a symlink; refusing to remove it')
 
     def _echo(self, data):
         print(data)
