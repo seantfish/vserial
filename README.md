@@ -14,7 +14,7 @@ See the [examples](https://github.com/seantfish/vserial/tree/main/examples).
 
 ## Limitations
 
-This library has only ever been tested on Linux. Windows is not supported.
+The POSIX backend has been tested on Linux and macOS. Windows is not supported.
 
 ## Similar Projects
 

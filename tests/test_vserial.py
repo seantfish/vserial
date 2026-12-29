@@ -8,8 +8,8 @@ import time
 
 import pytest
 
-if not sys.platform.startswith('linux'):
-    pytest.skip('vserial is only supported on Linux', allow_module_level=True)
+if os.name != 'posix':
+    pytest.skip('these tests require POSIX pseudo-terminals', allow_module_level=True)
 
 from vserial import VirtualSerialDevice
 
@@ -52,7 +52,7 @@ def read_exactly(fd, length, timeout=5):
 
 
 def open_fd_count():
-    return len(os.listdir('/proc/self/fd'))
+    return len(os.listdir('/proc/self/fd' if os.path.isdir('/proc/self/fd') else '/dev/fd'))
 
 
 @pytest.fixture
