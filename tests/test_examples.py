@@ -1,13 +1,12 @@
 import importlib.util
 import os
-import sys
 import time
 from pathlib import Path
 
 import pytest
 
-if not sys.platform.startswith('linux'):
-    pytest.skip('vserial is only supported on Linux', allow_module_level=True)
+if os.name != 'posix':
+    pytest.skip('these tests require POSIX pseudo-terminals', allow_module_level=True)
 
 EXAMPLES = Path(__file__).resolve().parent.parent / 'examples'
 
